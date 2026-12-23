@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Student prototype for Tirupur garment cost estimation and textile price visualization.">
+<title>Tirupur Garment Price & Demand Predictor</title>
+<style>
+:root{--green:#123d32;--green2:#17634f;--orange:#f28c28;--bg:#f4f7f6;--ink:#182522;--muted:#687873;--line:#dfe8e4;--white:#fff;--soft:#eaf4ef}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(120deg,#0c3028,#17634f);color:white;padding:34px max(5%,calc((100% - 1160px)/2))}
+header .tag{display:inline-block;background:#ffffff1c;border:1px solid #ffffff45;padding:6px 10px;border-radius:30px;font-size:12px;margin-bottom:12px}
+header h1{font-size:clamp(25px,4vw,39px);margin:0 0 9px}header p{margin:0;color:#d9eee6;line-height:1.6;max-width:720px}
+nav{display:flex;gap:8px;flex-wrap:wrap;padding:12px max(5%,calc((100% - 1160px)/2));background:white;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+nav a{color:var(--green);text-decoration:none;font-weight:700;font-size:14px;padding:10px 13px;border-radius:8px}nav a:hover{background:var(--soft)}
+main{max-width:1160px;margin:28px auto;padding:0 18px}.section{margin-bottom:32px;scroll-margin-top:85px}.section h2{margin:0 0 7px;color:var(--green);font-size:24px}.intro{color:var(--muted);margin:0 0 17px;line-height:1.55}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
+.card{background:white;border:1px solid var(--line);border-radius:15px;padding:19px;box-shadow:0 5px 18px #123d3209}
+.metric{font-size:27px;font-weight:800;color:var(--green2);margin:9px 0}.muted{color:var(--muted);font-size:13px;line-height:1.5}
+.pill{display:inline-block;background:var(--soft);color:var(--green2);padding:5px 9px;border-radius:20px;font-size:11px;font-weight:700}
+.chart-wrap{height:290px;position:relative;margin-top:12px}.chart-wrap canvas{width:100%;height:100%}
+.note{background:#fff7ed;border:1px solid #fed7aa;color:#8a4311;padding:12px 14px;border-radius:10px;font-size:13px;line-height:1.55;margin-top:14px}
+form{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:16px;margin-top:18px}
+label{font-size:13px;font-weight:700;display:block;margin-bottom:7px}
+input,select{width:100%;padding:12px;border:1px solid #cbd8d2;border-radius:9px;font-size:15px;background:white;color:var(--ink)}
+input:focus,select:focus{outline:2px solid #a7d7c4;border-color:var(--green2)}
+button{background:var(--orange);color:#241707;border:0;border-radius:9px;padding:13px 19px;font-weight:800;font-size:15px;cursor:pointer}
+button:hover{filter:brightness(.96)}.submit-row{display:flex;align-items:end}
+.result{margin-top:20px;background:#f0f8f3;border:1px solid #c7e5d3;border-radius:13px;padding:18px;display:none}
+.result h3{color:var(--green);margin:0 0 14px}.result-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.result-item{background:white;border:1px solid var(--line);padding:13px;border-radius:10px}.result-item .value{font-size:21px;font-weight:800;color:var(--green2);margin-top:6px}
+table{width:100%;border-collapse:collapse;background:white;border-radius:12px;overflow:hidden}th,td{text-align:left;padding:14px;border-bottom:1px solid var(--line);font-size:14px}th{background:#eaf4ef;color:var(--green)}tr:last-child td{border-bottom:0}
+.insight{border-left:4px solid var(--orange);padding:12px 15px;background:white;border-radius:0 10px 10px 0;line-height:1.55}
+footer{text-align:center;padding:25px;color:var(--muted);font-size:13px}
+@media(max-width:600px){header{padding:26px 18px}nav{gap:2px}nav a{font-size:12px;padding:9px}th,td{padding:9px;font-size:12px}.chart-wrap{height:230px}.section h2{font-size:21px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="tag">BSc Artificial Intelligence & Data Science · Student Project</div>
+  <h1>🇮🇳 Tirupur Garment Price & Demand Predictor</h1>
+  <p>A student dashboard to visualize textile price trends, estimate T-shirt order costs and organize garment-unit information for small exporters.</p>
+</header>
+<nav>
+  <a href="#dashboard">Dashboard</a><a href="#predictor">Cost Predictor</a><a href="#insights">Market Insights</a><a href="#exporters">Exporters Directory</a>
+</nav>
+<main>
+<section class="section" id="dashboard">
+  <h2>Market Dashboard</h2><p class="intro">A quick view of the sample textile-price data used in this project prototype.</p>
+  <div class="grid">
+    <div class="card"><div class="muted">Cotton price · sample</div><div class="metric">₹165/kg</div><span class="pill">Demo value</span></div>
+    <div class="card"><div class="muted">Yarn price · sample</div><div class="metric">₹285/kg</div><span class="pill">Demo value</span></div>
+    <div class="card"><div class="muted">Market movement</div><div class="metric">Stable*</div><div class="muted">Based on the sample series, not a live market feed.</div></div>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <h3 style="margin:0;color:var(--green)">Last 6 Months – Cotton & Yarn Price Trend</h3>
+    <div class="chart-wrap"><canvas id="priceChart" aria-label="Sample cotton and yarn price trend chart"></canvas></div>
+    <div class="muted">Cotton and yarn values are illustrative sample data in ₹/kg. Replace with verified monthly market data and record the source/date before using commercially.</div>
+  </div>
+</section>
+
+<section class="section" id="predictor">
+  <h2>T-shirt Order Cost Predictor</h2><p class="intro">Enter order details to calculate an estimated production cost, delivery charge and suggested quotation.</p>
+  <div class="card">
+    <form id="estimateForm">
+      <div><label for="product">Product type</label><select id="product"><option value="0">Basic T-shirt</option><option value="75">Polo T-shirt (+₹75)</option><option value="-20">Kids T-shirt (-₹20)</option></select></div>
+      <div><label for="size">T-shirt size</label><select id="size"><option value="0">S</option><option value="8">M</option><option value="16">L</option><option value="24">XL</option><option value="32">XXL</option></select></div>
+      <div><label for="fabric">Fabric type</label><select id="fabric"><option value="180">100% Cotton</option><option value="150">Polyester</option><option value="205">Cotton blend</option><option value="235">Organic cotton</option></select></div>
+      <div><label for="quantity">Quantity (pieces)</label><input id="quantity" type="number" min="1" max="100000" value="500" required></div>
+      <div><label for="printing">Printing / embroidery</label><select id="printing"><option value="0">Plain (₹0)</option><option value="20">Basic print (+₹20/piece)</option><option value="45">Detailed print (+₹45/piece)</option><option value="35">Embroidery (+₹35/piece)</option></select></div>
+      <div><label for="destination">Delivery destination</label><select id="destination"><option value="8">Within Tamil Nadu</option><option value="18">Other Indian states</option><option value="55">Export / international (estimate)</option></select></div>
+      <div><label for="margin">Desired profit margin (%)</label><input id="margin" type="number" min="0" max="100" value="15" required></div>
+      <div class="submit-row"><button type="submit">Calculate Order Estimate</button></div>
+    </form>
+    <div class="result" id="result" aria-live="polite"></div>
+    <div class="note">Calculation model: fabric base + product adjustment + size adjustment + stitching/packing allowance + optional printing. Delivery is estimated separately. This is a transparent formula-based prototype, not a trained machine-learning model or supplier quotation.</div>
+  </div>
+</section>
+
+<section class="section" id="insights">
+  <h2>Market Insights & Project Scope</h2><p class="intro">Use this section to explain what the dashboard currently shows and what data is needed for a genuine demand forecast.</p>
+  <div class="grid">
+    <div class="card"><span class="pill">Price visualization</span><h3>Cotton and yarn trend</h3><p class="muted">The line chart compares six monthly sample values. Verified market records can be added to study price movement.</p></div>
+    <div class="card"><span class="pill">Cost estimation</span><h3>Order-level calculation</h3><p class="muted">The predictor estimates production cost using the selected product, size, fabric, quantity and finishing options.</p></div>
+    <div class="card"><span class="pill">Future ML module</span><h3>Demand forecasting</h3><p class="muted">A real ML forecast can be added after collecting historical order data, such as month, product category, quantity and confirmed sales.</p></div>
+  </div>
+  <div class="insight" style="margin-top:16px"><strong>Suggested project development:</strong> collect verified monthly prices and anonymized order history, clean the dataset, train and test a regression/forecasting model, then compare its predictions with actual values. Do not describe the current formula calculator as AI/ML.</div>
+</section>
+
+<section class="section" id="exporters">
+  <h2>Small Garment Units – Tirupur</h2><p class="intro">Directory layout for collecting garment-unit details with permission.</p>
+  <div class="note">The entries below are sample placeholders only. They are not verified businesses or contact details. Replace them only after confirming the business information and obtaining permission to publish it.</div>
+  <div style="overflow-x:auto;margin-top:14px">
+    <table>
+      <thead><tr><th>Unit name</th><th>Speciality</th><th>Order type</th><th>Contact status</th></tr></thead>
+      <tbody>
+        <tr><td>Sample Knitwear Unit 01</td><td>Cotton T-shirts</td><td>Small / bulk</td><td>To be verified</td></tr>
+        <tr><td>Sample Garments Unit 02</td><td>Kidswear</td><td>Small / bulk</td><td>To be verified</td></tr>
+        <tr><td>Sample Apparel Unit 03</td><td>Sportswear</td><td>Bulk</td><td>To be verified</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+</main>
+<footer>Student project prototype · Tirupur textile industry · Sample estimates only</footer>
+<script>
+const months=['Jul','Aug','Sep','Oct','Nov','Dec'];
+const cotton=[158,160,157,162,164,165], yarn=[270,274,272,278,281,285];
+function drawChart(){
+ const canvas=document.getElementById('priceChart');const rect=canvas.getBoundingClientRect();if(!rect.width)return;
+ const dpr=window.devicePixelRatio||1;canvas.width=rect.width*dpr;canvas.height=rect.height*dpr;
+ const ctx=canvas.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);
+ const w=rect.width,h=rect.height,p={l:43,r:18,t:27,b:35},min=140,max=300;
+ const x=i=>p.l+i*(w-p.l-p.r)/(months.length-1),y=v=>p.t+(max-v)*(h-p.t-p.b)/(max-min);
+ ctx.font='12px Arial';ctx.strokeStyle='#e2e8e4';ctx.fillStyle='#687873';ctx.lineWidth=1;
+ [150,200,250,300].forEach(v=>{ctx.beginPath();ctx.moveTo(p.l,y(v));ctx.lineTo(w-p.r,y(v));ctx.stroke();ctx.fillText(v,p.l-34,y(v)+4)});
+ months.forEach((m,i)=>ctx.fillText(m,x(i)-9,h-10));
+ [[cotton,'#17634f'],[yarn,'#f28c28']].forEach(([arr,color])=>{ctx.beginPath();ctx.strokeStyle=color;ctx.lineWidth=3;arr.forEach((v,i)=>i?ctx.lineTo(x(i),y(v)):ctx.moveTo(x(i),y(v)));ctx.stroke();arr.forEach((v,i)=>{ctx.beginPath();ctx.fillStyle=color;ctx.arc(x(i),y(v),4,0,Math.PI*2);ctx.fill()})});
+ ctx.fillStyle='#17634f';ctx.fillRect(w-178,8,10,10);ctx.fillStyle='#334155';ctx.fillText('Cotton',w-163,17);
+ ctx.fillStyle='#f28c28';ctx.fillRect(w-96,8,10,10);ctx.fillStyle='#334155';ctx.fillText('Yarn',w-81,17);
+}
+window.addEventListener('resize',drawChart);drawChart();
+document.getElementById('estimateForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const qty=Number(document.getElementById('quantity').value),margin=Number(document.getElementById('margin').value);
+ if(!Number.isInteger(qty)||qty<1||qty>100000){alert('Enter a whole-number quantity between 1 and 100,000.');return}
+ if(!Number.isFinite(margin)||margin<0||margin>100){alert('Enter a profit margin between 0 and 100%.');return}
+ const product=Number(document.getElementById('product').value),size=Number(document.getElementById('size').value);
+ const fabric=Number(document.getElementById('fabric').value),printing=Number(document.getElementById('printing').value);
+ const deliveryRate=Number(document.getElementById('destination').value);
+ const stitchingPacking=55,discount=qty>=1000?10:(qty>=500?5:0);
+ const unitProduction=fabric+product+size+printing+stitchingPacking-discount;
+ const productionTotal=unitProduction*qty,deliveryTotal=deliveryRate*qty;
+ const costTotal=productionTotal+deliveryTotal,unitCost=costTotal/qty;
+ const quoteTotal=costTotal*(1+margin/100),quotePerPiece=quoteTotal/qty;
+ const money=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+ const box=document.getElementById('result');
+ box.innerHTML=`<h3>Estimated Order Summary</h3><div class="result-grid">
+ <div class="result-item"><div class="muted">Production cost / piece</div><div class="value">${money(unitProduction)}</div></div>
+ <div class="result-item"><div class="muted">Delivery cost / piece</div><div class="value">${money(deliveryRate)}</div></div>
+ <div class="result-item"><div class="muted">Total estimated cost</div><div class="value">${money(costTotal)}</div></div>
+ <div class="result-item"><div class="muted">Estimated cost / piece</div><div class="value">${money(unitCost)}</div></div>
+ <div class="result-item"><div class="muted">Suggested quote / piece</div><div class="value">${money(quotePerPiece)}</div></div>
+ <div class="result-item"><div class="muted">Suggested order quotation</div><div class="value">${money(quoteTotal)}</div></div>
+ </div><p class="muted" style="margin:14px 0 0">Order quantity: ${qty.toLocaleString('en-IN')} pieces · Profit margin used: ${margin}% · Bulk adjustment: ${money(discount)} per piece. All values are estimates based on editable demo assumptions.</p>`;
+ box.style.display='block';box.scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+</script>
+</body>
+</html>
